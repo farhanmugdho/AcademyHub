@@ -20,7 +20,7 @@ A clean, static web app for managing a sports academy: players, coaches, sports,
 
 - **HTML** — Structure (`index.html`)
 - **CSS** — Custom responsive styling (`styles.css`, Inter font)
-- **JavaScript** — App logic and localStorage persistence (`app.js`)
+- **Java** — App logic and localStorage persistence
 - **Vercel** — Static hosting / deployment (`vercel.json`)
 
 No framework, no build step, no dependencies.
