@@ -4,9 +4,6 @@ A clean, static web app for managing a sports academy: players, coaches, sports,
 
 **Live demo:** https://academy-hub.vercel.app/
 
-> Web version of the original Java project: [tahmid029/MyProject](https://github.com/tahmid029/MyProject).  
-> The original was a desktop/SQLite (JDBC) application; this version is rebuilt as a static web app so it can be deployed on Vercel.
-
 ## Features
 
 - **Dashboard** — At-a-glance stats (total players, coaches, sports, fees collected) plus recent players and a sports overview.
