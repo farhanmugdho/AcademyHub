@@ -31,7 +31,7 @@ No framework, no build step, no dependencies.
 .
 ├── index.html      # App markup and layout
 ├── styles.css      # Styles (responsive, dashboard UI)
-├── app.js          # Application logic & data handling
+├── app.java          # Application logic & data handling
 ├── vercel.json     # Vercel static deployment config
 └── README.md       # Project documentation
 ```
