@@ -1,8 +1,18 @@
-# Academy Hub — Sports Academy Management
+﻿# Academy Hub — Sports Academy Management
 
 A clean, static web app for managing a sports academy: players, coaches, sports, attendance, fees, and performance — all in one place.
 
 **Live demo:** https://academy-hub.vercel.app/
+
+## Login (web)
+
+Opening the Vercel app shows a login page that mirrors `login.java` (the JavaFX login in this repo).
+
+- **Roles:** Administrator, Coach, Player, Parent
+- **Demo accounts (from `login.java`):** `admin` / `Admin123`, `coach` / `Coach123`, `player` / `Player123`, `parent` / `Parent123`
+- **Behavior (from `login.java`):** 5 failed attempts locks the account for 5 minutes; shows “Complete all fields.” / “Invalid credentials. Remaining attempts: N” / “Account temporarily locked.”; successful sign-in opens the dashboard.
+
+> The Java files (`login.java`, `Person.java`, `Player.java`, etc.) remain the source of truth for the domain/login logic. The `html/`, `css/`, `js/` (and root `index.html`) provide the web UI so the project can be opened on Vercel.
 
 ## Features
 
@@ -18,22 +28,25 @@ A clean, static web app for managing a sports academy: players, coaches, sports,
 
 ## Tech Stack
 
-- **HTML** — Structure (`index.html`)
-- **CSS** — Custom responsive styling (`styles.css`, Inter font)
-- **Java** — App logic and localStorage persistence
+- **Java** — Core/domain logic (`login.java` + model classes). **Primary/source of truth.**
+- **HTML/CSS/JS** — Web UI (`index.html`, `css/login.css`, `js/login.js`, `styles.css`, `app.js`) so the app can run on Vercel.
 - **Vercel** — Static hosting / deployment (`vercel.json`)
-
-No framework, no build step, no dependencies.
 
 ## Project Structure
 
 ```text
 .
-├── index.html      # App markup and layout
-├── styles.css      # Styles (responsive, dashboard UI)
-├── app.java          # Application logic & data handling
+├── index.html      # Web app markup (includes login screen)
+├── styles.css      # App styles
+├── app.js          # App logic & localStorage persistence (web)
+├── css/
+│   └── login.css   # Login page styles (mirrors login.java UI)
+├── js/
+│   └── login.js    # Login logic (mirrors login.java)
+├── login.java      # JavaFX login (source of truth)
+├── *.java          # Domain/model classes (Player, Coach, Sport, etc.)
 ├── vercel.json     # Vercel static deployment config
-└── README.md       # Project documentation
+└── README.md
 ```
 
 ## Run Locally
@@ -68,20 +81,12 @@ npm i -g vercel
 vercel
 ```
 
-For a production deployment:
-
-```bash
-vercel --prod
-```
-
 ## Data & Limitations
 
-- Data is stored in **browser localStorage** under a single key (`sports_academy_data_v1`).
-- Data is **per browser/device** (clearing browser storage or using a different browser/device will reset it).
-- There is **no authentication or shared backend** — this is a lightweight demo/management UI.
-- For multi-user or persistent server-side storage, connect the UI to a backend (API + database).
+- Data is stored in **browser localStorage**.
+- Login state is stored locally per browser/device (demo auth, mirrors `login.java` rules; no real backend).
+- For multi-user or persistent server-side storage/auth, connect the UI to a backend (API + database).
 
 ## Based On
 
-Original project: https://github.com/tahmid029/MyProject (Java, sports academy management).  
-This repository adapts the same core concepts into a deployable web interface.
+Original project: https://github.com/tahmid029/MyProject (Java, sports academy management).

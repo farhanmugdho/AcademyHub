@@ -1,0 +1,71 @@
+/* Login page styles - mirrors login.java JavaFX layout/colors
+   Java source of truth: login.java
+   Colors: bg #0f172a, card #1e293b, brand #60a5fa, subtitle #94a3b8,
+           button #2563eb, error #f87171, text white */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #0f172a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #1e293b;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  text-align: center;
+}
+.login-brand {
+  font-size: 32px;
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.login-subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 22px; }
+.login-heading { font-size: 24px; color: #ffffff; font-weight: 600; margin: 0 0 22px 0; }
+.login-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.login-field { display: flex; flex-direction: column; gap: 6px; }
+.login-label { font-size: 12px; color: #94a3b8; font-weight: 500; }
+.login-input {
+  width: 100%; padding: 12px 14px; font-size: 14px; font-family: inherit;
+  color: #e2e8f0; background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s; box-sizing: border-box;
+}
+.login-input::placeholder { color: #64748b; }
+.login-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+select.login-input { cursor: pointer; }
+select.login-input option { background: #0f172a; color: #e2e8f0; }
+.login-password-wrap { position: relative; }
+.login-show { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #ffffff; cursor: pointer; user-select: none; }
+.login-show input[type="checkbox"] { width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer; }
+.login-btn {
+  margin-top: 4px; width: 100%; padding: 14px; font-size: 15px; font-weight: 700;
+  font-family: inherit; color: #ffffff; background: #2563eb; border: none; border-radius: 8px;
+  cursor: pointer; letter-spacing: 0.5px; transition: background 0.15s, transform 0.02s;
+}
+.login-btn:hover { background: #1d4ed8; }
+.login-btn:active { transform: translateY(1px); }
+.login-message { min-height: 20px; margin: 4px 0 0; font-size: 13px; text-align: center; color: #94a3b8; }
+.login-message-error { color: #f87171; }
+.login-demo-hint { margin-top: 18px; font-size: 11px; color: #64748b; line-height: 1.5; text-align: center; }
+.login-source-note { margin-top: 8px; font-size: 11px; color: #475569; text-align: center; }
+.login-source-note code { color: #93c5fd; }
+
+/* user chip in topbar */
+.user-chip { display: inline-flex; align-items: center; gap: 10px; margin-left: 10px; padding-left: 12px; border-left: 1px solid #e5e7eb; }
+.user-chip-role { font-size: 11px; font-weight: 600; color: #2563eb; background: #eff6ff; padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
+.user-chip-name { font-size: 13px; font-weight: 600; color: #111827; }
+
+@media (max-width: 520px) {
+  .login-card { padding: 28px 22px; }
+  .login-brand { font-size: 28px; }
+  .user-chip-name { display: none; }
+}
