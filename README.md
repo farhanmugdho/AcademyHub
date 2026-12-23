@@ -1,14 +1,9 @@
-﻿# Academy Hub — Sports Academy Management (Java)
+﻿# AcademyHub — Sports Academy Management (Java)
 
-A sports academy management system built in **100% Java**. It manages players, coaches, sports, attendance, fees, and performance.
+Introducing AcademyHub, a sports academy management system built in Java, JavaFX. It manages players, coaches, sports, attendance, fees, and performance.
 
-This project includes a **pure Java web server** (`AcademyServer.java`, built-in `com.sun.net.httpserver`) that serves the full UI with server-side rendering — **no JavaScript, no external web framework**. The original Java domain/OOP classes are kept as the source of truth for the model.
 
-## Why it looked like "JavaScript" before
-
-The original `MyProject` was a Java/JavaFX desktop app. To deploy it on static hosting (Vercel), a browser UI was added using `index.html` + `app.js` + `styles.css`, which made GitHub's language breakdown show JavaScript/CSS/HTML as dominant. This version removes that frontend and replaces it with a Java server (`AcademyServer.java`), so the project is Java-only.
-
-## Run (pure Java)
+## Run
 
 Requires JDK 11+ (JDK 17/21 recommended).
 
@@ -97,6 +92,3 @@ java AcademyServer
 
 (Set the `PORT` environment variable if the platform requires it.)
 
-## Based on
-
-Original project: https://github.com/tahmid029/MyProject (Java, sports academy management).
