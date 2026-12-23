@@ -1,103 +1,102 @@
-﻿# Academy Hub — Sports Academy Management
+﻿# Academy Hub — Sports Academy Management (Java)
 
-Introducing AcademyHub, a clean, static web app for managing a sports academy: players, coaches, sports, attendance, fees, and performance — all in one place.
+A sports academy management system built in **100% Java**. It manages players, coaches, sports, attendance, fees, and performance.
 
-**Live demo:** https://academy-hub.vercel.app/
+This project includes a **pure Java web server** (`AcademyServer.java`, built-in `com.sun.net.httpserver`) that serves the full UI with server-side rendering — **no JavaScript, no external web framework**. The original Java domain/OOP classes are kept as the source of truth for the model.
 
-## Login (web)
+## Why it looked like "JavaScript" before
 
-Opening the Vercel app shows a login page that mirrors `login.java` (the JavaFX login in this repo).
+The original `MyProject` was a Java/JavaFX desktop app. To deploy it on static hosting (Vercel), a browser UI was added using `index.html` + `app.js` + `styles.css`, which made GitHub's language breakdown show JavaScript/CSS/HTML as dominant. This version removes that frontend and replaces it with a Java server (`AcademyServer.java`), so the project is Java-only.
 
-- **Roles:** Administrator, Coach, Player, Parent
-- **Demo accounts (from `login.java`):** `admin` / `Admin123`, `coach` / `Coach123`, `player` / `Player123`, `parent` / `Parent123`
-- **Behavior (from `login.java`):** 5 failed attempts locks the account for 5 minutes; shows “Complete all fields.” / “Invalid credentials. Remaining attempts: N” / “Account temporarily locked.”; successful sign-in opens the dashboard.
+## Run (pure Java)
 
-> The Java files (`login.java`, `Person.java`, `Player.java`, etc.) remain the source of truth for the domain/login logic. The `html/`, `css/`, `js/` (and root `index.html`) provide the web UI so the project can be opened on Vercel.
+Requires JDK 11+ (JDK 17/21 recommended).
 
-## White / Dark Theme
+```bash
+javac AcademyServer.java
+java AcademyServer
+```
 
-A White (Light) / Dark theme toggle is available on the login screen and in the top bar of the dashboard. Your choice is saved in `localStorage` (`academyhub_theme_v1`).
+Then open: http://localhost:8080
 
-- **`theme.java`** — Java source of truth for the theme modes, palettes, and toggle rules (`Mode.LIGHT` / `Mode.DARK`, `theme.apply(Scene, Mode)`).
-- **`theme/theme.css`**, **`theme/theme.js`** — Web mirror of `theme.java` for the Vercel app (sets `<html data-theme="light|dark">`).
+(Optional) set a custom port:
+
+```bash
+# Windows PowerShell
+$env:PORT=9090; java AcademyServer
+
+# macOS/Linux
+PORT=9090 java AcademyServer
+```
+
+### Login (mirrors `login.java`)
+
+- Roles: Administrator, Coach, Player, Parent
+- Demo accounts: `admin` / `Admin123`, `coach` / `Coach123`, `player` / `Player123`, `parent` / `Parent123`
+- Behavior: 5 failed attempts locks the account for 5 minutes; shows “Complete all fields.” / “Invalid credentials. Remaining attempts: N” / “Account temporarily locked.” / “Account locked for 5 minutes.”; successful sign-in opens the dashboard.
 
 ## Features
 
-- **Dashboard** — At-a-glance stats (total players, coaches, sports, fees collected) plus recent players and a sports overview.
-- **Players** — Add and remove players, assign a sport and coach, and search the roster. Shows latest performance marks per player.
-- **Coaches** — Manage coaching staff with experience, skill, and specialization details.
-- **Sports** — Define available sports and their base fees, with enrolled player counts.
-- **Attendance** — Record monthly attendance (present/absent days) per player with automatic attendance percentage.
-- **Fees** — Record fee payments by player and month, with a running total of fees collected.
-- **Performance** — Record marks (0–100) per player and view latest score, average, entries, and a rating (Excellent / Good / Average / Needs work).
-- **Local persistence** — Data is saved in your browser's `localStorage` (no backend required).
-- **Demo data** — Comes preloaded with sample data and includes a "Reset demo data" option.
+- **Dashboard** — totals for players, coaches, sports, and fees collected, plus recent players and sports overview
+- **Players** — add/remove players, assign sport and coach, search roster, see latest marks
+- **Coaches** — manage coaching staff (experience, skill, specialization)
+- **Sports** — define sports and base fees, see enrolled player counts
+- **Attendance** — record monthly present/absent days per player with attendance rate
+- **Fees** — record monthly payments per player and see total collected
+- **Performance** — record marks (0–100) and see latest/average/rating
 
-## Tech Stack
+> Note: the Java server stores data in memory (resets on restart). The `database/` classes (`DBConnection.java`, `DBSetup.java`) are kept for the JDBC/SQLite version of the project.
 
-- **Java** — Core/domain logic (`login.java` + model classes). **Primary/source of truth.**
-- **HTML/CSS/JS** — Web UI (`index.html`, `css/login.css`, `js/login.js`, `styles.css`, `app.js`) so the app can run on Vercel.
-- **Vercel** — Static hosting / deployment (`vercel.json`)
+## Java source (OOP / domain model)
 
-## Project Structure
+Core Java classes (source of truth for the domain):
+
+- `AcademyServer.java` — pure Java HTTP server + server-rendered UI (no JS)
+- `login.java` — JavaFX login (original), mirrored by the web login
+- `Person.java`, `Player.java`, `Coach.java`, `Sport.java`, `Attendance.java`, `Fee.java`, `Performance.java` — domain models
+- `features/ForPlayer.java`, `ForCoach.java`, `ForSport.java`, `ForAttendance.java`, `ForFee.java`, `ForPerformance.java` — OOP feature model
+- `DBConnection.java`, `DBSetup.java` — SQLite/JDBC setup (database package)
+- `ProjectExceptionDemo.java` — custom exception/validation demo
+- `theme.java` — white/dark theme source of truth (palette/mode)
+
+## Project structure
 
 ```text
 .
-├── index.html      # Web app markup (includes login screen + theme toggle)
-├── styles.css      # App styles
-├── app.js          # App logic & localStorage persistence (web)
-├── theme.java      # White/Dark theme (Java source of truth)
-├── theme/
-│   ├── theme.css   # White/Dark theme styles (web mirror of theme.java)
-│   └── theme.js    # Theme toggle logic (web mirror of theme.java)
-├── css/
-│   └── login.css   # Login page styles (mirrors login.java UI)
-├── js/
-│   └── login.js    # Login logic (mirrors login.java)
-├── login.java      # JavaFX login (source of truth)
-├── *.java          # Domain/model classes (Player, Coach, Sport, etc.)
-├── vercel.json     # Vercel static deployment config
+├── AcademyServer.java  # Pure Java web server + server-rendered UI (no JS)
+├── login.java          # JavaFX login (original, source of truth)
+├── theme.java          # Theme (Java source of truth)
+├── Person.java         # Domain model
+├── Player.java
+├── Coach.java
+├── Sport.java
+├── Attendance.java
+├── Fee.java
+├── Performance.java
+├── ForPlayer.java      # features/ OOP model
+├── ForCoach.java
+├── ForSport.java
+├── ForAttendance.java
+├── ForFee.java
+├── ForPerformance.java
+├── DBConnection.java   # JDBC/SQLite
+├── DBSetup.java
+├── ProjectExceptionDemo.java
+├── .gitignore
 └── README.md
 ```
 
-## Run Locally
+## Deploy note
 
-Because this is a static site, you can run it directly:
-
-1. Clone/download this repository.
-2. Open `index.html` in your browser.
-
-Or serve the folder with any static server (optional), for example:
+This is a Java server application (not a static site). It runs anywhere a JDK is available. For hosting, use a Java-capable platform (Render/Railway/Fly.io/VM) and run:
 
 ```bash
-npx serve .
+javac AcademyServer.java
+java AcademyServer
 ```
 
-## Deploy to Vercel
+(Set the `PORT` environment variable if the platform requires it.)
 
-### Vercel Dashboard
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) and click **Add New → Project**.
-3. Import the repository.
-4. Use these settings:
-   - **Framework Preset:** Other
-   - **Build Command:** *(leave empty)*
-   - **Output Directory:** `.`
-5. Click **Deploy**.
-
-### Vercel CLI
-
-```bash
-npm i -g vercel
-vercel
-```
-
-## Data & Limitations
-
-- Data is stored in **browser localStorage**.
-- Login state is stored locally per browser/device (demo auth, mirrors `login.java` rules; no real backend).
-- For multi-user or persistent server-side storage/auth, connect the UI to a backend (API + database).
-
-## Based On
+## Based on
 
 Original project: https://github.com/tahmid029/MyProject (Java, sports academy management).
