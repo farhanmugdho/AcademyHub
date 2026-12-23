@@ -1,6 +1,6 @@
 ﻿# Academy Hub — Sports Academy Management
 
-A clean, static web app for managing a sports academy: players, coaches, sports, attendance, fees, and performance — all in one place.
+Introducing AcademyHub, a clean, static web app for managing a sports academy: players, coaches, sports, attendance, fees, and performance — all in one place.
 
 **Live demo:** https://academy-hub.vercel.app/
 
