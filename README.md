@@ -14,6 +14,13 @@ Opening the Vercel app shows a login page that mirrors `login.java` (the JavaFX 
 
 > The Java files (`login.java`, `Person.java`, `Player.java`, etc.) remain the source of truth for the domain/login logic. The `html/`, `css/`, `js/` (and root `index.html`) provide the web UI so the project can be opened on Vercel.
 
+## White / Dark Theme
+
+A White (Light) / Dark theme toggle is available on the login screen and in the top bar of the dashboard. Your choice is saved in `localStorage` (`academyhub_theme_v1`).
+
+- **`theme.java`** — Java source of truth for the theme modes, palettes, and toggle rules (`Mode.LIGHT` / `Mode.DARK`, `theme.apply(Scene, Mode)`).
+- **`theme/theme.css`**, **`theme/theme.js`** — Web mirror of `theme.java` for the Vercel app (sets `<html data-theme="light|dark">`).
+
 ## Features
 
 - **Dashboard** — At-a-glance stats (total players, coaches, sports, fees collected) plus recent players and a sports overview.
@@ -36,9 +43,13 @@ Opening the Vercel app shows a login page that mirrors `login.java` (the JavaFX 
 
 ```text
 .
-├── index.html      # Web app markup (includes login screen)
+├── index.html      # Web app markup (includes login screen + theme toggle)
 ├── styles.css      # App styles
 ├── app.js          # App logic & localStorage persistence (web)
+├── theme.java      # White/Dark theme (Java source of truth)
+├── theme/
+│   ├── theme.css   # White/Dark theme styles (web mirror of theme.java)
+│   └── theme.js    # Theme toggle logic (web mirror of theme.java)
 ├── css/
 │   └── login.css   # Login page styles (mirrors login.java UI)
 ├── js/
